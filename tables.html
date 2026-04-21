@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f0f0f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Stol tanlash — FASTBIT</title>
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    crossorigin="anonymous"
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: 'Nunito', system-ui, sans-serif;
+      background: #0f0f0f;
+      color: #f0f0f0;
+      min-height: 100dvh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      outline: none;
+    }
+
+    /* ── Shell ── */
+    #shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: #0f0f0f;
+    }
+
+    /* ── Header ── */
+    #pageHeader {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 15, 15, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 0 16px;
+    }
+
+    .header-inner {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Back button */
+    .back-btn {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: #f0f0f0;
+      font-size: 14px;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.15s;
+      text-decoration: none;
+    }
+
+    .back-btn:hover  { background: rgba(255, 77, 26, 0.2); border-color: rgba(255, 77, 26, 0.4); }
+    .back-btn:active { transform: scale(0.88); }
+
+    .header-title-wrap {
+      flex: 1;
+    }
+
+    .header-label {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .header-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: #f0f0f0;
+      letter-spacing: 0.5px;
+      line-height: 1;
+    }
+
+    /* Brand mark */
+    .header-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.2);
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+
+    .header-brand em {
+      font-style: normal;
+      color: #ffd23f;
+      opacity: 0.6;
+    }
+
+    /* ── Hero strip ── */
+    #heroStrip {
+      padding: 20px 18px 18px;
+      background: linear-gradient(
+        160deg,
+        #1a1a1a 0%,
+        #0f0f0f 60%,
+        rgba(255, 77, 26, 0.05) 100%
+      );
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .hero-sub {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ff4d1a;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 34px;
+      color: #f0f0f0;
+      line-height: 1.05;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-sub2 {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.3);
+      margin-top: 5px;
+    }
+
+    /* ── Tables grid ── */
+    #tableGrid {
+      flex: 1;
+      padding: 18px 14px 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      align-content: start;
+    }
+
+    /* ── Table card ── */
+    .table-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 18px 8px;
+      background: #1a1a1a;
+      border: 1.5px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      cursor: pointer;
+      transition:
+        background   0.18s ease,
+        border-color 0.18s ease,
+        transform    0.15s ease,
+        box-shadow   0.18s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ripple base */
+    .table-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 77, 26, 0.18), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .table-card:hover {
+      background: #222;
+      border-color: rgba(255, 77, 26, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .table-card:hover::after {
+      opacity: 1;
+    }
+
+    .table-card:active {
+      transform: scale(0.93);
+      border-color: #ff4d1a;
+      background: rgba(255, 77, 26, 0.1);
+      box-shadow: 0 0 0 2px rgba(255, 77, 26, 0.2);
+    }
+
+    .table-card.selecting {
+      border-color: #ff4d1a;
+      background: rgba(255, 77, 26, 0.12);
+      box-shadow: 0 0 0 2px rgba(255, 77, 26, 0.3), 0 6px 20px rgba(255, 77, 26, 0.15);
+    }
+
+    .table-icon {
+      font-size: 22px;
+      color: rgba(255, 255, 255, 0.35);
+      line-height: 1;
+      transition: color 0.18s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .table-card:hover .table-icon {
+      color: rgba(255, 77, 26, 0.7);
+    }
+
+    .table-label {
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.28);
+      line-height: 1;
+      position: relative;
+      z-index: 1;
+      transition: color 0.18s;
+    }
+
+    .table-card:hover .table-label {
+      color: rgba(255, 77, 26, 0.6);
+    }
+
+    .table-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      color: #f0f0f0;
+      line-height: 1;
+      letter-spacing: 0.5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Footer note ── */
+    #footNote {
+      text-align: center;
+      padding: 0 20px 28px;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.15);
+      letter-spacing: 0.3px;
+    }
+
+    #footNote span {
+      color: rgba(255, 77, 26, 0.5);
+    }
+
+    /* ── 2-col fallback for narrow ── */
+    @media (max-width: 320px) {
+      #tableGrid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="shell">
+
+    <!-- ── Header ── -->
+    <header id="pageHeader">
+      <div class="header-inner">
+
+        <a href="index.html" class="back-btn" aria-label="Go back">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        </a>
+
+        <div class="header-title-wrap">
+          <p class="header-label">FASTBIT</p>
+          <h1 class="header-title">Stol tanlash</h1>
+        </div>
+
+        <div class="header-brand">FAST<em>BIT</em></div>
+
+      </div>
+    </header>
+
+    <!-- ── Hero strip ── -->
+    <section id="heroStrip" aria-hidden="true">
+      <p class="hero-sub">Qadam 1 / 2</p>
+      <h2 class="hero-title">Stolingizni tanlang</h2>
+      <p class="hero-sub2">Buyurtma berish uchun stolingiz raqamini bosing</p>
+    </section>
+
+    <!-- ── Table grid (JS renders here) ── -->
+    <div id="tableGrid" role="list" aria-label="Available tables"></div>
+
+    <!-- ── Footer note ── -->
+    <p id="footNote">Jami <span>20 ta stol</span> mavjud</p>
+
+  </div><!-- /#shell -->
+
+  <script>
+    (function () {
+      "use strict";
+
+      const grid       = document.getElementById("tableGrid");
+      const TOTAL      = 20;
+
+      function buildCard(num) {
+        const card  = document.createElement("button");
+        card.className          = "table-card";
+        card.setAttribute("role",       "listitem");
+        card.setAttribute("aria-label", "Stol " + num);
+        card.type               = "button";
+
+        card.innerHTML = `
+          <i class="fa-solid fa-chair table-icon" aria-hidden="true"></i>
+          <span class="table-label">Stol</span>
+          <span class="table-num">${num}</span>
+        `;
+
+        card.addEventListener("click", function () {
+          /* Visual feedback before navigation */
+          card.classList.add("selecting");
+
+          setTimeout(function () {
+            window.location.href = "index.html?table=" + num;
+          }, 180);
+        });
+
+        return card;
+      }
+
+      /* Render 1 – TOTAL */
+      for (let i = 1; i <= TOTAL; i++) {
+        grid.appendChild(buildCard(i));
+      }
+    })();
+  </script>
+
+</body>
+</html>

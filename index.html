@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="uz" data-lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#111213" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>FASTBIT — QR Menyu</title>
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    crossorigin="anonymous"
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+
+  <!-- =============================================
+       OVERLAY
+  ============================================== -->
+  <div id="cartOverlay"></div>
+
+  <!-- =============================================
+       APP SHELL  (max-width 480px, centered)
+  ============================================== -->
+  <div id="appShell">
+
+    <!-- ===========================================
+         HEADER
+    =========================================== -->
+    <header id="appHeader">
+
+      <div class="header-inner">
+
+        <!-- Brand -->
+        <a href="index.html" class="brand" aria-label="FASTBIT home">
+          <span class="brand-icon" aria-hidden="true">
+            <i class="fa-solid fa-fire-flame-curved"></i>
+          </span>
+          <span class="brand-name">FAST<em>BIT</em></span>
+        </a>
+
+        <!-- Controls -->
+        <div class="header-controls">
+
+          <!-- Table number -->
+          <div class="table-chip" aria-label="Table number">
+            <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+            <span data-i18n="table">Stol</span>
+            <strong id="tableNumber">—</strong>
+          </div>
+
+          <!-- Language switcher -->
+          <div id="langSwitch" role="group" aria-label="Select language">
+            <button class="lang-btn active" data-lang="uz" aria-pressed="true">UZ</button>
+            <button class="lang-btn"        data-lang="ru" aria-pressed="false">RU</button>
+            <button class="lang-btn"        data-lang="en" aria-pressed="false">EN</button>
+          </div>
+
+          <!-- Cart button -->
+          <button id="cartBtn" class="cart-btn" aria-label="Open cart">
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+            <span id="cartCount" class="cart-count" aria-label="Items in cart">0</span>
+          </button>
+
+        </div>
+      </div>
+
+    </header>
+
+    <!-- ===========================================
+         HERO
+    =========================================== -->
+    <section id="heroSection" aria-label="Hero">
+      <p class="hero-sub"  data-i18n="hero_sub">Tez va qulay buyurtma</p>
+      <h1 class="hero-title" data-i18n="hero_title">Nimani buyurtma qilasiz?</h1>
+    </section>
+
+    <!-- ===========================================
+         CATEGORY BAR
+    =========================================== -->
+    <nav id="categoryBar" aria-label="Product categories">
+      <div class="category-scroll">
+
+        <button class="cat-btn active" data-category="all" aria-pressed="true">
+          <span class="cat-emoji" aria-hidden="true">🍽️</span>
+          <span data-i18n="cat_all">Barchasi</span>
+        </button>
+
+        <button class="cat-btn" data-category="burger" aria-pressed="false">
+          <span class="cat-emoji" aria-hidden="true">🍔</span>
+          <span data-i18n="cat_burger">Burger</span>
+        </button>
+
+        <button class="cat-btn" data-category="lavash" aria-pressed="false">
+          <span class="cat-emoji" aria-hidden="true">🌯</span>
+          <span data-i18n="cat_lavash">Lavash</span>
+        </button>
+
+        <button class="cat-btn" data-category="drinks" aria-pressed="false">
+          <span class="cat-emoji" aria-hidden="true">🥤</span>
+          <span data-i18n="cat_drinks">Ichimlik</span>
+        </button>
+
+        <button class="cat-btn" data-category="snacks" aria-pressed="false">
+          <span class="cat-emoji" aria-hidden="true">🍟</span>
+          <span data-i18n="cat_snacks">Snack</span>
+        </button>
+
+      </div>
+    </nav>
+
+    <!-- ===========================================
+         PRODUCTS SECTION
+    =========================================== -->
+    <main id="productsSection">
+
+      <div class="section-head">
+        <h2 id="sectionTitle" class="section-title"></h2>
+        <span id="sectionCount" class="section-count"></span>
+      </div>
+
+      <!-- JS renders product cards here -->
+      <div id="productsContainer" role="list"></div>
+
+    </main>
+
+    <!-- ===========================================
+         BOTTOM NAV
+    =========================================== -->
+    <nav id="bottomNav" aria-label="Main navigation">
+
+      <a href="index.html" class="nav-btn active" data-nav="home" aria-label="Home">
+        <i class="fa-solid fa-house" aria-hidden="true"></i>
+        <span data-i18n="nav_home">Bosh</span>
+      </a>
+
+      <button class="nav-btn" data-nav="menu" id="navMenuBtn" aria-label="Menu">
+        <i class="fa-solid fa-grid-2" aria-hidden="true"></i>
+        <span data-i18n="nav_menu">Menyu</span>
+      </button>
+
+      <button class="nav-btn" data-nav="cart" id="navCartBtn" aria-label="Cart">
+        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+        <span data-i18n="nav_cart">Savat</span>
+      </button>
+
+      <a href="./tables.html" class="nav-btn" data-nav="tables" aria-label="Tables">
+        <i class="fa-solid fa-chair" aria-hidden="true"></i>
+        <span data-i18n="nav_tables">Stollar</span>
+      </a>
+
+    </nav>
+
+  </div><!-- /#appShell -->
+
+  <!-- =============================================
+       CART SIDEBAR
+  ============================================== -->
+  <aside id="cartSidebar" aria-label="Shopping cart" aria-hidden="true">
+
+    <!-- Sidebar header -->
+    <div class="cart-head">
+      <h2 class="cart-head-title" data-i18n="cart_title">Savat</h2>
+      <button id="cartCloseBtn" class="cart-close-btn" aria-label="Close cart">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Items list -->
+    <div id="cartItems" role="list">
+
+      <!-- Empty state — visible when cart is empty -->
+      <div id="cartEmptyState" class="cart-empty">
+        <span class="cart-empty-icon" aria-hidden="true">🛍️</span>
+        <p data-i18n="cart_empty">Savat bo'sh</p>
+        <small data-i18n="cart_empty_sub">Mahsulot qo'shing</small>
+      </div>
+
+    </div>
+
+    <!-- Sidebar footer — hidden when cart is empty -->
+    <div id="cartFooter" class="cart-foot" hidden>
+
+      <div class="cart-foot-row">
+        <span data-i18n="cart_total_label">Jami:</span>
+        <strong id="cartTotal" aria-live="polite">0 so'm</strong>
+      </div>
+
+      <div class="cart-foot-row cart-foot-row--muted">
+        <span data-i18n="service_fee">Xizmat:</span>
+        <span data-i18n="free">Bepul</span>
+      </div>
+
+      <button id="placeOrderBtn" class="order-btn">
+        <i class="fa-solid fa-bell-concierge" aria-hidden="true"></i>
+        <span data-i18n="place_order">Buyurtma berish</span>
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- =============================================
+       TOAST NOTIFICATION
+  ============================================== -->
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+    <span data-i18n="order_placed">Buyurtmangiz qabul qilindi!</span>
+  </div>
+
+  <!-- =============================================
+       SCRIPTS
+  ============================================== -->
+  <script src="./app.js"></script>
+
+</body>
+</html>
